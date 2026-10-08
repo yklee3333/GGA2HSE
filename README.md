@@ -41,6 +41,24 @@ Users of this repository should cite the original dataset publication if the dat
 
 ---
 
+# Requirements
+
+- Python 3.10
+- PyTorch < 2.6
+- PyTorch Geometric, pymatgen, scikit-learn, pandas, tqdm, tabulate
+
+---
+
+# Installation
+
+```bash
+conda create -n gga2hse python=3.10 -y
+conda activate gga2hse
+pip install torch==2.5.1 torch_geometric pymatgen scikit-learn pandas tqdm tabulate
+```
+
+---
+
 # Usage
 
 1. Unzip `processed_SNUMAT.zip`.
