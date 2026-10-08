@@ -44,8 +44,9 @@ Users of this repository should cite the original dataset publication if the dat
 # Requirements
 
 - Python 3.10
-- PyTorch < 2.6
-- PyTorch Geometric, pymatgen, scikit-learn, pandas, tqdm, tabulate
+- PyTorch 1.11.0 (CUDA 11.3)
+- PyTorch Geometric 2.4.0 (torch-scatter 2.0.9, torch-sparse 0.6.13)
+- pymatgen 2023.12.18, scikit-learn 1.3.2, pandas 2.1.4, numpy 1.26.3, tqdm, tabulate
 
 ---
 
@@ -54,7 +55,9 @@ Users of this repository should cite the original dataset publication if the dat
 ```bash
 conda create -n gga2hse python=3.10 -y
 conda activate gga2hse
-pip install torch==2.5.1 torch_geometric pymatgen scikit-learn pandas tqdm tabulate
+pip install torch==1.11.0+cu113 --extra-index-url https://download.pytorch.org/whl/cu113
+pip install torch-scatter==2.0.9 torch-sparse==0.6.13 -f https://data.pyg.org/whl/torch-1.11.0+cu113.html
+pip install torch-geometric==2.4.0 pymatgen==2023.12.18 scikit-learn==1.3.2 pandas==2.1.4 numpy==1.26.3 tqdm==4.66.1 tabulate==0.9.0
 ```
 
 ---
