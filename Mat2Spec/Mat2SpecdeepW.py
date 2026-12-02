@@ -43,7 +43,7 @@ class COMPOSITION_Attention(torch.nn.Module):
 class GAT_Crystal(MessagePassing):
     def __init__(self, in_features, out_features, edge_dim, heads, concat=False,
                  dropout=0.0, bias=True, has_edge_attr=True, **kwargs):
-        super(GAT_Crystal, self).__init__(aggr='add',flow='target_to_source', **kwargs)
+        super(GAT_Crystal, self).__init__(aggr='add',flow='target_to_source', node_dim=0, **kwargs)  # PyG 1.6+에서도 PyG 1.5와 같은 집계
         self.in_features       = in_features
         self.out_features      = out_features
         self.heads             = heads
@@ -347,7 +347,7 @@ class Mat2Spec(nn.Module):
     def forward(self, data):
         label = data.y #[bs,]
         feature = self.graph_encoder(data)# [bs, emb_size]
-        label = self.fe0(torch.FloatTensor(label).to(device)[:,1].unsqueeze(-1))#label projection
+        label = torch.FloatTensor(label).to(device)[:,1]  # 원본(_repeat)과 동일: gap 값을 그대로 사용
         fe_output = {'label_out':label}
         label_emb = fe_output['label_out'] # [bs,]
         fx_output = self.feat_forward(feature)
@@ -371,6 +371,7 @@ def kl(fx_mu, fe_mu, fx_logvar, fe_logvar):
     return kl_loss
 
 def compute_c_loss(BX, BY, tau=1):
+    BX = torch.stack([BX] * 128, dim=-1).float()  # 원본(_repeat)과 동일
     BX = F.normalize(BX, dim=1)
     BY = F.normalize(BY, dim=1)
     b = torch.matmul(BX, torch.transpose(BY, 0, 1))
@@ -393,10 +394,3 @@ def compute_loss(input_label, output):
     total_loss = c_loss * c2 + c1*(loss_x) 
 
     return total_loss, loss_x, c_loss, pred_x
-
-
-
-
-
-
-
