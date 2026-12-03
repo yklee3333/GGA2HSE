@@ -77,7 +77,7 @@ pip install torch-geometric==2.4.0 pymatgen==2023.12.18 scikit-learn==1.3.2 pand
 Large data files are attached to the [latest release](https://github.com/yklee3333/GGA2HSE/releases/latest):
 
 - `processed_SNUMAT.zip`: pre-processed crystal graphs of all SNUMAT structures (training, validation and test sets), used by `train.py` and `evaluate.py` (extracts to `processed_SNUMAT/`).
-- `nonmetaldatabase.zip`: POSCAR files of the Materials Project prediction set, used by `predict.py` (extracts to `nonmetaldatabase/`).
+- `nonmetaldatabase.zip`: POSCAR files of the Materials Project prediction set and `atom_init.json`, used by `predict.py` (extracts to `nonmetaldatabase/`).
 
 Files included in this repository:
 
@@ -102,7 +102,6 @@ wget https://github.com/yklee3333/GGA2HSE/releases/latest/download/nonmetaldatab
 
 ```bash
 unzip processed_SNUMAT.zip
-mkdir -p TRAINED
 python train.py
 ```
 
@@ -111,12 +110,10 @@ The data are split into training, validation and test sets (80/10/10, random see
 ## 2. Prediction for the Materials Project prediction set
 
 1. Download `nonmetaldatabase.zip` (see **Data**) and unzip it.
-2. Copy `atom_init.json` into the structure folder.
-3. Run `predict.py` with a trained checkpoint.
+2. Run `predict.py` with a trained checkpoint.
 
 ```bash
 unzip nonmetaldatabase.zip
-cp SNUMAT_POSCAR/atom_init.json nonmetaldatabase/
 python predict.py --poscar-dir nonmetaldatabase --out nonmetal_prediction.csv --workers 8
 ```
 
@@ -135,7 +132,7 @@ The predictions are written to `nonmetal_prediction.csv`:
 
 Retrained models are not bit-identical because of random initialization and GPU non-determinism. In our tests, the Δ predictions of independently trained models on the prediction set agreed with a median absolute difference of about 0.1 eV (Pearson r ≈ 0.85).
 
-## 3. Held-out test evaluation
+## 3. Test evaluation
 
 ```bash
 python evaluate.py

@@ -10,6 +10,7 @@ import numpy as np
 
 
 import argparse
+import os
 import sys
 
 
@@ -231,6 +232,7 @@ for epoch in range(num_epochs):
 
 
         save_path = save_path + '.chkpt'
+        os.makedirs(os.path.dirname(save_path), exist_ok=True)  # create TRAINED/ if it does not exist
         torch.save(checkpoint, save_path)
         print("A new model has been saved to " + save_path)
         print("\n*****************************************")

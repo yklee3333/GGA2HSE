@@ -1,4 +1,4 @@
-# Evaluate a trained checkpoint on the held-out test set (same split as train.py).
+# Evaluate a trained checkpoint on the test set (same split as train.py).
 import argparse, os, random
 import numpy as np, pandas as pd, torch
 from sklearn.model_selection import train_test_split
