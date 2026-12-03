@@ -107,7 +107,18 @@ python train.py
 
 The data are split into training, validation and test sets (80/10/10, random seed 1). The checkpoint with the lowest validation error is saved to `TRAINED/model_Mat2Spec_TRIAL_repeat_re___trainsize0.5.chkpt`.
 
-## 2. Prediction for the Materials Project prediction set
+## 2. Test evaluation
+
+```bash
+python evaluate.py
+```
+
+Evaluates a checkpoint on the test set of the split used in `train.py` (80/10/10, random seed 1) and reports MAE, RMSE and R² for Δ and the HSE band gap. Per-material predictions are written to `test_predictions.csv`.
+
+- `--ckpt`: checkpoint to evaluate (default: the checkpoint written by `train.py`).
+- `--split val`: evaluate the validation set instead.
+
+## 3. Prediction for the Materials Project prediction set
 
 1. Download `nonmetaldatabase.zip` (see **Data**) and unzip it.
 2. Run `predict.py` with a trained checkpoint.
@@ -127,20 +138,6 @@ The predictions are written to `nonmetal_prediction.csv`:
 - `GGA`: GGA band gap (eV)
 - `gap`: predicted Δ = HSE − GGA (eV)
 - `pred`: predicted HSE band gap = GGA + Δ (eV)
-
-
-## 3. Test evaluation
-
-```bash
-python evaluate.py
-```
-
-`evaluate.py` rebuilds the same training/validation/test split as `train.py` (80/10/10, random seed 1) and evaluates a checkpoint on the test set, which is used neither for training nor for model selection. It reports MAE, RMSE and R² for Δ and for the HSE band gap (GGA + Δ), and writes per-material predictions to `test_predictions.csv`.
-
-- `--ckpt`: checkpoint to evaluate (default: the checkpoint written by `train.py`).
-- `--split val`: evaluate the validation set instead.
-
-As in `predict.py`, predictions are made without latent sampling. The validation error that `train.py` prints during training is computed with latent sampling and in standardized units, so it can differ from the values reported by `evaluate.py`.
 
 ---
 
