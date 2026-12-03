@@ -128,9 +128,6 @@ The predictions are written to `nonmetal_prediction.csv`:
 - `gap`: predicted Δ = HSE − GGA (eV)
 - `pred`: predicted HSE band gap = GGA + Δ (eV)
 
-### Reproducibility note
-
-Retrained models are not bit-identical because of random initialization and GPU non-determinism. In our tests, the Δ predictions of independently trained models on the prediction set agreed with a median absolute difference of about 0.1 eV (Pearson r ≈ 0.85).
 
 ## 3. Test evaluation
 
