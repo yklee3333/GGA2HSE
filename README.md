@@ -76,7 +76,7 @@ pip install torch-geometric==2.4.0 pymatgen==2023.12.18 scikit-learn==1.3.2 pand
 
 Large data files are attached to the [latest release](https://github.com/yklee3333/GGA2HSE/releases/latest):
 
-- `processed_SNUMAT.zip`: pre-processed crystal graphs of the SNUMAT structures, used by `train.py` (extracts to `processed_SNUMAT/`).
+- `processed_SNUMAT.zip`: pre-processed crystal graphs of all SNUMAT structures (training, validation and test sets), used by `train.py` and `evaluate.py` (extracts to `processed_SNUMAT/`).
 - `nonmetaldatabase.zip`: POSCAR files of the Materials Project prediction set, used by `predict.py` (extracts to `nonmetaldatabase/`).
 
 Files included in this repository:
@@ -134,6 +134,19 @@ The predictions are written to `nonmetal_prediction.csv`:
 ### Reproducibility note
 
 Retrained models are not bit-identical because of random initialization and GPU non-determinism. In our tests, the Δ predictions of independently trained models on the prediction set agreed with a median absolute difference of about 0.1 eV (Pearson r ≈ 0.85).
+
+## 3. Held-out test evaluation
+
+```bash
+python evaluate.py
+```
+
+`evaluate.py` rebuilds the same training/validation/test split as `train.py` (80/10/10, random seed 1) and evaluates a checkpoint on the test set, which is used neither for training nor for model selection. It reports MAE, RMSE and R² for Δ and for the HSE band gap (GGA + Δ), and writes per-material predictions to `test_predictions.csv`.
+
+- `--ckpt`: checkpoint to evaluate (default: the checkpoint written by `train.py`).
+- `--split val`: evaluate the validation set instead.
+
+As in `predict.py`, predictions are made without latent sampling. The validation error that `train.py` prints during training is computed with latent sampling and in standardized units, so it can differ from the values reported by `evaluate.py`.
 
 ---
 
