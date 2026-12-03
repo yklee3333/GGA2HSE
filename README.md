@@ -77,7 +77,7 @@ pip install torch-geometric==2.4.0 pymatgen==2023.12.18 scikit-learn==1.3.2 pand
 Large data files are attached to the [latest release](https://github.com/yklee3333/GGA2HSE/releases/latest):
 
 - `processed_SNUMAT.zip`: pre-processed crystal graphs of the SNUMAT structures, used by `train.py` (extracts to `processed_SNUMAT/`).
-- `nonmetaldatabase.zip`: POSCAR files of the Materials Project prediction set, used by `predict_gpu.py` (extracts to `nonmetaldatabase/`).
+- `nonmetaldatabase.zip`: POSCAR files of the Materials Project prediction set, used by `predict.py` (extracts to `nonmetaldatabase/`).
 
 Files included in this repository:
 
@@ -112,12 +112,12 @@ The data are split into training, validation and test sets (80/10/10, random see
 
 1. Download `nonmetaldatabase.zip` (see **Data**) and unzip it.
 2. Copy `atom_init.json` into the structure folder.
-3. Run `predict_gpu.py` with a trained checkpoint.
+3. Run `predict.py` with a trained checkpoint.
 
 ```bash
 unzip nonmetaldatabase.zip
 cp SNUMAT_POSCAR/atom_init.json nonmetaldatabase/
-python predict_gpu.py --poscar-dir nonmetaldatabase --out nonmetal_prediction.csv --workers 8
+python predict.py --poscar-dir nonmetaldatabase --out nonmetal_prediction.csv --workers 8
 ```
 
 - `--ckpt`: checkpoint to use (default: the checkpoint written by `train.py`).
